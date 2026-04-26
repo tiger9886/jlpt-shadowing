@@ -1,0 +1,120 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.waveform {
+  position: relative;
+  height: 56px;
+  background: var(--surface2);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.progressFill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: rgba(124, 111, 247, 0.12);
+  border-right: 2px solid var(--accent);
+  pointer-events: none;
+  transition: width 0.1s linear;
+  z-index: 1;
+}
+
+.bars {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 2px;
+  padding: 8px 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.bar {
+  width: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  transition: background 0.05s;
+}
+
+.timeRow {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.ctrlBtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text2);
+  font-size: 11px;
+  padding: 6px 11px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.ctrlBtn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.ctrlBtn:disabled { opacity: 0.3; cursor: default; }
+.active { border-color: var(--accent) !important; background: rgba(124,111,247,0.15) !important; color: var(--accent) !important; }
+
+.playBtn {
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, background 0.15s;
+  flex-shrink: 0;
+}
+.playBtn:hover { transform: scale(1.06); background: #9389f9; }
+.playBtn:active { transform: scale(0.97); }
+
+.speedRow {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.speedChip {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 10px;
+  transition: all 0.15s;
+}
+.speedChip:hover { border-color: var(--text2); color: var(--text2); }
+.speedActive { border-color: var(--accent2) !important; color: var(--accent2) !important; background: rgba(78,205,196,0.1) !important; }
